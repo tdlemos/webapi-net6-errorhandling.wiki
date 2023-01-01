@@ -1,12 +1,15 @@
 This sample shows how I handle errors in .NET6 C# WebApi project.
 
-First step I created a class GlobalExceptionHandlingMiddleware.cs that apply IMiddleware interface:
+First step I created a class GlobalExceptionHandlingMiddleware.cs that uses IMiddleware interface:
 
 
+```C#
 public class GlobalExceptionHandlingMiddleware : IMiddleware
+```
 
-then after that I create the structure require for this interface.
+Then after that I create the structure required for this interface and implement the code inside it.
 
+```C#
 public class GlobalExceptionHandlingMiddleware : IMiddleware
 {
     public async Task InvokeAsync(HttpContext context, RequestDelegate next)
@@ -34,9 +37,10 @@ public class GlobalExceptionHandlingMiddleware : IMiddleware
         }
     }
 }
-
+```
 Then use use this middleware by configuring it in Program.cs
 
+```C#
 using webapi_net6_errorhandling.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -62,3 +66,6 @@ app.UseMiddleware<GlobalExceptionHandlingMiddleware>();
 app.MapControllers();
 
 app.Run();
+```
+
+**__Thank you!**__
